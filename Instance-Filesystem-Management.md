@@ -1,8 +1,10 @@
 ### Foundational concepts:
 
 * The File Map is a collection of pairs wherein each pair is a URI and a collection of file operations upon that URI.
+* Each package may register at most one operation per unique URI.
 * Possible operations include:
   * Creation (Create)
+    * Counts as a "Replacement" operation to remove the need for delete/create combinations.
   * Deletion (Delete)
   * Editing (Edit),
   * Editing-with-creation (EditOrCreate)
