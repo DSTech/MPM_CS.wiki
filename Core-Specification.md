@@ -128,14 +128,14 @@ Packages must define a process for installation through a declarative format. Fi
 
 File declarations are required for any file to be installed by mpm.
 
-*   _source_: The path of the file (relative to the root of the package) to be installed (e.g. "BetterStorage-1.6.4-0.8.0.45.jar").
+* _source_: The path of the file (relative to the root of the package) to be installed (e.g. "BetterStorage-1.6.4-0.8.0.45.jar").
 
-*   Optionally, a protocol can be specified for installing files located outside of packages, allowing URLs (e.g. "[](https://s3.amazonaws.com/Minecraft.Download/versions/1.8.3/minecraft_server.1.8.3.jar)https://s3.amazonaws.com/Minecraft.Download/versions/1.8.3/minecraft_server.1.8.3.jar") and other such sources to be specified. "file://" URIs are not permissible.
+  * Optionally, a protocol can be specified for installing files located outside of packages, allowing URLs (e.g. "[](https://s3.amazonaws.com/Minecraft.Download/versions/1.8.3/minecraft_server.1.8.3.jar)https://s3.amazonaws.com/Minecraft.Download/versions/1.8.3/minecraft_server.1.8.3.jar") and other such sources to be specified. "file://" URIs are not permissible.
 
-*   _hash_: A SHA-256 hash of the source file, used to ensure the integrity of a file.
+* _hash_: A SHA-256 hash of the source file, used to ensure the integrity of a file.
 
-*   Optional if _source_ names a file in the package. Clients _may_ choose to verify the integrity of the file if a hash is provided.
-*   Required if _source_ utilizes a protocol (e.g. http:// or [](https://))https://). Clients _must_ verify the hash of files retrieved in this fashion.
+  * Optional if _source_ names a file in the package. Clients _may_ choose to verify the integrity of the file if a hash is provided.
+  * Required if _source_ utilizes a protocol (e.g. http:// or [](https://))https://). Clients _must_ verify the hash of files retrieved in this fashion.
 
 *   _target_: The full file-path of the file to install, relative to the instance root (e.g. "mods/BetterStorage-1.6.4-0.8.0.45.jar").
 
