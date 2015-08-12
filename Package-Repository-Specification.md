@@ -21,28 +21,7 @@ Non-collection routes will return a similar construct with the *Items* property 
 
 ### Packages
 
-
 #### `[]` `/Packages`
-
-| Routes | Type
-| -------|-----
-| `/packages` | PackageListing[]
-
-| Parameters | Type | Default | Purpose
-| -----------|------|---------|--------
-| `?After` | Integer (Timestamp) | 0 (Unix Epoch) | Timestamp indicating when a package must have changed to be a returned subject item.
-
-| Data Key | Value
-| ---------|------
-| `Arch` | All
-| `Platform` | All
-| `Side` | All
-| `After` | `?After`
-
-Provides listings for all registered packages.
-
-
-#### `[]` `/Packages/...`
 
 | Routes | Type
 | -------|-----
@@ -70,19 +49,19 @@ Provides listings for all registered packages.
 
 Provides listings for all registered packages meeting the specified filters. If no parameters are defaulted, left unspecified, or "All", the similarly-named Single route will be used instead.
 
-#### `#` `/Packages/<Arch>/<Platform>/<Side>/<ID>/<Version>`
+#### `#` `/Packages`
 
 | Routes | Type
 | -------|-----
 | `/packages/<Arch>/<Platform>/<Side>/<ID>/<Version>` | Package
 
-| Parameters | Type | Default | Purpose
-| -----------|------|---------|--------
-| `Arch` | String (Arch) | N/A | Arch by which to select packages
-| `Platform` | String (Platform) | N/A | Platform by which to select packages
-| `Side` | String (Side) | N/A | Side by which to select packages
-| `ID` | String (ID) | N/A | Package ID by which to select packages
-| `Version` | String (Version) | N/A | Version by which to select packages
+| Parameters | Type | Purpose
+| -----------|------|--------
+| `Arch` | String (Arch) | Arch by which to select packages
+| `Platform` | String (Platform) | Platform by which to select packages
+| `Side` | String (Side) | Side by which to select packages
+| `ID` | String (ID) | Package ID by which to select packages
+| `Version` | String (Version) | Version by which to select packages
 
 | Data Key | Value
 | ---------|------
