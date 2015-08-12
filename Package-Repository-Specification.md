@@ -1,3 +1,10 @@
+1. [Package Repository API](#package-repository-api)
+    1. [Routes](#routes)
+        1. [Packages](#packages)
+            2. [`[]Packages`](#-packages)
+            3. [`#Packages`](#-packages-1)
+
+
 # Package Repository API
 
 
