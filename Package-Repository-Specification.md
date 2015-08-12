@@ -55,6 +55,7 @@ Provides listings for all registered packages.
 | `Arch` | String (Arch) | All | Arch by which to select packages
 | `Platform` | String (Platform) | All | Platform by which to select packages
 | `Side` | String (Side) | All | Side by which to select packages
+| `ID` | String (ID) | All | Package ID by which to select packages
 | `Version` | String (Version) | All | Version by which to select packages
 | `?After` | Integer (Timestamp) | 0 (Unix Epoch) | Timestamp indicating when a package must have changed to be a returned subject item.
 
@@ -63,22 +64,24 @@ Provides listings for all registered packages.
 | `Arch` | `Arch`
 | `Platform` | `Platform`
 | `Side` | `Side`
+| `ID` | `ID`
 | `Version` | `Version`
 | `After` | `?After`
 
 Provides listings for all registered packages meeting the specified filters. If no parameters are defaulted, left unspecified, or "All", the similarly-named Single route will be used instead.
 
-#### `#` `/Packages/<Arch>/<Platform>/<Side>/<Version>`
+#### `#` `/Packages/<Arch>/<Platform>/<Side>/<ID>/<Version>`
 
 | Routes | Type
 | -------|-----
-| `/packages/<Arch>/<Platform>/<Side>/<Version>` | Package
+| `/packages/<Arch>/<Platform>/<Side>/<ID>/<Version>` | Package
 
 | Parameters | Type | Default | Purpose
 | -----------|------|---------|--------
 | `Arch` | String (Arch) | N/A | Arch by which to select packages
 | `Platform` | String (Platform) | N/A | Platform by which to select packages
 | `Side` | String (Side) | N/A | Side by which to select packages
+| `ID` | String (ID) | N/A | Package ID by which to select packages
 | `Version` | String (Version) | N/A | Version by which to select packages
 
 | Data Key | Value
