@@ -25,15 +25,15 @@ Non-collection routes will return a similar construct with the *Items* property 
 #### `[]` `/Packages`
 
 | Routes | Type
-| ------|-----
+| -------|-----
 | `/packages` | PackageListing[]
 
 | Parameters | Type | Default | Purpose
-| -------------------------------------
+| -----------|------|---------|--------
 | `?After` | Integer (Timestamp) | 0 (Unix Epoch) | Timestamp indicating when a package must have changed to be a returned subject item.
 
 | Data Key | Value
-| ----------------
+| ---------|------
 | `Arch` | All
 | `Platform` | All
 | `Side` | All
@@ -51,7 +51,7 @@ Provides listings for all registered packages.
 | `/packages/<Arch>/<Platform>/<Side>` | PackageListing[]
 
 | Parameters | Type | Default | Purpose
-| -------------------------------------
+| -----------|------|---------|--------
 | `Arch` | String (Arch) | All | Arch by which to select packages
 | `Platform` | String (Platform) | All | Platform by which to select packages
 | `Side` | String (Side) | All | Side by which to select packages
@@ -59,7 +59,7 @@ Provides listings for all registered packages.
 | `?After` | Integer (Timestamp) | 0 (Unix Epoch) | Timestamp indicating when a package must have changed to be a returned subject item.
 
 | Data Key | Value
-| ----------------
+| ---------|------
 | `Arch` | `Arch`
 | `Platform` | `Platform`
 | `Side` | `Side`
@@ -75,14 +75,14 @@ Provides listings for all registered packages meeting the specified filters. If 
 | `/packages/<Arch>/<Platform>/<Side>/<Version>` | Package
 
 | Parameters | Type | Default | Purpose
-| -------------------------------------
+| -----------|------|---------|--------
 | `Arch` | String (Arch) | N/A | Arch by which to select packages
 | `Platform` | String (Platform) | N/A | Platform by which to select packages
 | `Side` | String (Side) | N/A | Side by which to select packages
 | `Version` | String (Version) | N/A | Version by which to select packages
 
 | Data Key | Value
-| ----------------
+| ---------|------
 | `Updated` | The time the entry was added or last changed on the repository
 
 Provides the particular package or null if the package complying the filters does not exist.
