@@ -1,5 +1,3 @@
-# Hash Stores
-
 As a means for providing files in a trustworthy but expandable form, repositories do not provide the contents of files themselves, but instead merely a list of hashes. These hashes are to be calculated utilizing the SHA256  algorithm on a compressed and, optionally, split archive of the package.
 
 ## Archive Structure
