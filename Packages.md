@@ -1,7 +1,7 @@
 1. [Installation Scripts](#installation-scripts)
 2. [Interfaces](#interfaces)
 3. [Dependencies](#dependencies)
-4. [Conflict Detection & Resolution](#conflict-detection-resolution)
+4. [Conflict Detection & Resolution](#conflict-detection--resolution)
 
 
 A package definition consists of:
