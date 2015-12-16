@@ -1,8 +1,7 @@
 1. [Installation Scripts](#installation-scripts)
 2. [Interfaces](#interfaces)
 3. [Dependencies](#dependencies)
-4. [Conflict Detection & Resolution](#conflict-detection--resolution)
-
+4. [[Conflict Detection & Resolution|Package Conflicts]]
 
 A package definition consists of:
 
@@ -141,50 +140,3 @@ Here are some examples (Omitting side specifiers):
 The _side_ parameter of dependencies is optional, and will default to the current side if available, or universal otherwise. If neither are available on a package that has not specified this value, an error will be raised; as an example, a server-only mod cannot be installed on a client, and if a dependency lists the server-only mod as a standard dependency, the mod will be uninstallable. Tagging that dependency with a "server" side specifier will cause it to only request installation while on a server.
 
 The parameter is not meant to force a dependency to install, but rather to only request installation of the package when the instance shares the same Side configuration. This allows a single package to have dependencies specifically for installation upon servers, clients, or both at once, and is the core component in allowing "modpack" package groups to be installed on both a client and a server without having a special version for each side. On the _universal_ setting, the specifier is essentially ignored, and the current side will be preferred to a hybrid option, but no filtering will take place and resolution will continue as expected for universal or side-specific packages.
-
-
-
-## Conflict Detection & Resolution
-
-A _conflict_ is an issue that arises when a user attempts to install a set of incompatible packages alongside one another.
-
-MPM handles both the _detection_ of conflicts and (if a fix exists) the _resolution_ of said conflicts.
-
-
-### Automatic Conflicts
-
-MPM is capable of automatically detecting and resolving certain types of conflicts between packages.
-
-One such conflict occurs when two packages attempt to install the same file. For example: Let A and B be two different packages, where both A and B share one or more file declarations with the same target (e.g. "config/betterstorage.cfg"). If B depends upon A, the files installed by B will take precedence over the files installed by A. Otherwise, A and B are said to be in conflict, and installation shall not proceed.
-### Manual Conflicts
-
-Certain conflicts are outside of the scope of MPM and cannot be automatically detected. For conflicts such as these, packages _may_ manually specify the presence of a conflict with other packages. The _condition_ attribute must contain a pattern which holds true only under conflict circumstances. All conditions in a specified set must be true, but a condition may contain an _or_ attribute of an array of further conditions; this attribute _must_ contain further conditions, if it exists, or it will always return vacuously false. A similar _and_ attribute is supported, and will return vacuously true for empty sequences.
-
-Resolutions are a set of rules on dependencies that may force and/or decline specific dependencies. This acts as a filter upon dependency resolution, requiring builds that are dependent upon specified packages/interfaces or refusing any that are dependent on the specified packages/interfaces. If a conflict does not specify a resolution, any configuration that introduces the unresolvable conflict will fail to apply. If a package is targeted by a conflict, the inverse condition ([a, b]=>c >> [c, b]=>a) on the targeted package resolving as true will allow a package to submit resolution to the original package's unresolvable conflict, allowing the maintainer of either package to submit fixes to their interactions.
-
-```javascript
-...
-conflicts: [{
-    condition: {
-        and: [{
-            interface: {name: "bukkit", version: "*"}
-        }, {
-            interface: {name: "forge"}//Excluded _version_ attribute implies _all_
-        }]
-    },
-    resolution: {
-        dependencies: {
-            force: [{
-                interfaces: ["forge"]
-            }],
-            decline: [{
-                packages: ["bukkit"]
-            }]
-        },
-        install: {
-            packages: [ "dynmap-cb-bridge" ]
-        }
-    }
-}]
-...
-```
