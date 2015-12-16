@@ -8,8 +8,7 @@
  * [Conflict Detection & Resolution](#conflict-detection-resolution)
 4. [Repositories](#repositories)
  * [Repository API](#repository-api)
-5. [Hash Stores](#hash-stores)
- * [Archive Structure](#archive-structure)
+5. [[Hash Stores|Hash-Stores]]
 
 # Summary
 
@@ -169,7 +168,7 @@ Extraction file declarations are possible through specification of an _extract_ 
 }
 ```
 
-_Hash Store_ files are accessible via the "hashstore://" URI modifier, wherein a descriptive name for the file will substitute for the URI. For example:
+_[[Hash Store|Hash-Stores]]_ files are accessible via the "hashstore://" URI modifier, wherein a descriptive name for the file will substitute for the URI. For example:
 
 ```javascript
 {
@@ -179,7 +178,7 @@ _Hash Store_ files are accessible via the "hashstore://" URI modifier, wherein a
 }
 ```
 
-If a mod author does not permit mpm hosting of their project, Hash Store file declarations are useful for allowing dependencies on such mods to exist. If, for example, a user required a file the author did not allow redistribution of, the hash stores would not be able to provide for the hash request. The user would be informed of the file they must locate manually via the description given after the "hashstore:" modifier, as well as the hash of the file required. If this situation is common enough, it may be useful for "stub" packages to be registered to the repository, containing dependency and interface information for the non-distributable mod, a link to the author's download page, and an up to date file declaration for the version specified.
+If a mod author does not permit mpm hosting of their project, [[hash store|Hash-Stores]] file declarations are useful for allowing dependencies on such mods to exist. If, for example, a user required a file the author did not allow redistribution of, the [[hash stores|Hash-Stores]] would not be able to provide for the hash request. The user would be informed of the file they must locate manually via the description given after the "hashstore:" modifier, as well as the hash of the file required. If this situation is common enough, it may be useful for "stub" packages to be registered to the repository, containing dependency and interface information for the non-distributable mod, a link to the author's download page, and an up to date file declaration for the version specified.
 
 Importantly, files brought in from external sources should still specify what files they may cause to be created, such as configuration files, or these may be deleted in an unexpected or unwanted manner.
 
